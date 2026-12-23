@@ -2,7 +2,9 @@
 
 [![Tests](https://github.com/Guzman0/memoria-langgraph/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/Guzman0/memoria-langgraph/actions/workflows/tests.yml)
 
-Connect [LangGraph](https://docs.langchain.com/oss/python/langgraph/overview) agents to [Memoria](https://www.memoriaagent.site/docs), so they can share memory with other AI tools and prove what was saved.
+**I saved a memory in Claude Code. Three hours later, a separate LangGraph app found that exact memory, without the conversation being transferred or any text being copied across.**
+
+Both tools were connected to the same [Memoria](https://www.memoriaagent.site/docs) account. This package is the [LangGraph](https://docs.langchain.com/oss/python/langgraph/overview) side of that connection.
 
 ```mermaid
 flowchart LR
@@ -12,18 +14,15 @@ flowchart LR
     M -->|hourly batch| C["Receipt anchored on Robinhood Chain"]
 ```
 
-It adds two nodes you can put in any graph:
+## The experiment: saved in Claude Code, recalled in LangGraph
 
-| Node | What it does | Memoria tool |
-| --- | --- | --- |
-| `recall` | Searches past memories | `find_memory` |
-| `remember` | Saves a new memory with its reason | `save_memory` |
+| | Tool | What happened | Time (UTC, 2026-12-23) |
+| --- | --- | --- | --- |
+| 1 | Claude Code | Saved a note and the reason for it | 14:36:14 |
+| 2 | LangGraph | Asked a question and got the same memory back, with the same ID | 17:44:12 |
+| 3 | `memoria-agent` | Checked the memory's receipt: every check passed | 17:47:12 |
 
-There is also a small async client, `MemoriaClient`, and a demo that needs no LLM key. This is a community project, not an official Memoria package.
-
-## Saved in Claude Code, recalled in LangGraph
-
-This note was saved from Claude Code. Later, a LangGraph graph on the same Memoria account asked a question and found it:
+This is what the LangGraph app printed in step 2:
 
 ```text
 > python demo.py shared
@@ -36,13 +35,28 @@ mem-c2074deb7ffa62f49c94024311a27724 (verified)
   Topic:  research/safety
 ```
 
-To try it with your own memory, connect Claude Code to Memoria with the [setup in their docs](https://www.memoriaagent.site/docs), ask it to save something, then run:
+The question and topic are set in `demo.py`. The note and reason are not: they came from Memoria. The receipt and transaction are in [Proof](#proof).
+
+### Try it with your own memory
+
+Connect Claude Code to Memoria with the [setup in their docs](https://www.memoriaagent.site/docs), ask it to save something, then run:
 
 ```text
 python demo.py shared --question "When does Acme renew?" --topic "customers/acme"
 ```
 
 Use the same API key in both tools. Memories are private to the key that saved them, unless they are shared with another agent on the account.
+
+## What you get
+
+Two nodes you can put in any graph:
+
+| Node | What it does | Memoria tool |
+| --- | --- | --- |
+| `recall` | Searches past memories | `find_memory` |
+| `remember` | Saves a new memory with its reason | `save_memory` |
+
+There is also a small async client, `MemoriaClient`, and a demo that needs no LLM key. This is a community project, not an official Memoria package.
 
 ## Why use this with LangGraph?
 
