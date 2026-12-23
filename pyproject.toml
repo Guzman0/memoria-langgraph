@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "memoria-langgraph"
+version = "0.1.0"
+description = "LangGraph nodes that give an agent long-term memory with Memoria"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+dependencies = [
+    "httpx2==2.18.1",
+    "langgraph==1.3.6",
+    "mcp==2.4.1",
+]
+
+[project.optional-dependencies]
+test = [
+    "pytest==9.2.0",
+    "uvicorn==0.58.0",
+]
+
+[tool.setuptools]
+packages = ["memoria_langgraph"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
