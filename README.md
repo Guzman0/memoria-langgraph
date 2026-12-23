@@ -1,6 +1,14 @@
 # memoria-langgraph
 
-Give a [LangGraph](https://docs.langchain.com/oss/python/langgraph/overview) agent memory that lasts after the program ends, using [Memoria](https://www.memoriaagent.site/docs).
+Connect [LangGraph](https://docs.langchain.com/oss/python/langgraph/overview) agents to [Memoria](https://www.memoriaagent.site/docs), so they can share memory with other AI tools and prove what was saved.
+
+```mermaid
+flowchart LR
+    A["Claude Code"] -->|save_memory| M[("Memoria")]
+    M -->|recall node| B["LangGraph agent"]
+    B -->|remember node| M
+    M -->|hourly batch| C["Receipt anchored on Robinhood Chain"]
+```
 
 It adds two nodes you can put in any graph:
 
@@ -54,6 +62,18 @@ LangGraph's built-in memory is the better choice when:
 ## Setup
 
 You need Python 3.11 or newer, Git, and a [Memoria API key](https://www.memoriaagent.site/#signup).
+
+### Quick install
+
+To use the nodes in your own project:
+
+```text
+python -m pip install git+https://github.com/Guzman0/memoria-langgraph
+```
+
+To run the demo and the tests, clone the repository instead, as shown below.
+
+Tested with LangGraph 1.3.6, mcp 2.4.1 and httpx2 2.18.1. Newer versions are allowed up to the next major version, but have not been tested.
 
 ### Windows (PowerShell)
 
@@ -211,7 +231,7 @@ New accounts start with 20 actions. After that, 1 credit buys 2 actions.
 python -m pytest
 ```
 
-The tests run a fake Memoria on your own computer, so they cost nothing and never use your real key. One of them saves in one process and recalls in another.
+The tests run a fake Memoria on your own computer, so they cost nothing and never use your real key. One of them saves in one process and recalls in another. GitHub runs them on Windows and Ubuntu with Python 3.11 and 3.13 after every change.
 
 ## Proof
 
@@ -279,6 +299,19 @@ Every check passed.
 ```
 
 See the [transaction on Robinhood Chain](https://robinhoodchain.blockscout.com/tx/0xfda09a951227bd09a6fc355250143135daebe4f668bf60b4a8b6f4c615e8b1ca).
+
+**Tamper check**, 2026-12-23, using a copy of receipt-shared.json with one word changed ("contract source" to "contract name"). `--no-chain` skips the network check:
+
+```text
+> memoria-agent receipt verify edited.json --no-chain
+FAIL  content   the signed content doesn't hash to content_sha256
+FAIL  memoria   Memoria's signature doesn't match the content
+ok    leaf      leaf 0xb012f95491d9c23a6adc62d2547714d492b78fb390a0886d4a63596907301476 (sequence 134)
+ok    proof     leads to root 0x9aacd724281e413f66654184558d7ba63dc14bd8c189000ab26c585c9195454b of batch 10
+FAILED: content, memoria. Not checked: the chain (not asked).
+```
+
+The leaf and proof still pass because only the note was changed. The content hash and the signature catch the edit.
 
 ## License
 
