@@ -1,5 +1,7 @@
 # memoria-langgraph
 
+[![Tests](https://github.com/Guzman0/memoria-langgraph/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/Guzman0/memoria-langgraph/actions/workflows/tests.yml)
+
 Connect [LangGraph](https://docs.langchain.com/oss/python/langgraph/overview) agents to [Memoria](https://www.memoriaagent.site/docs), so they can share memory with other AI tools and prove what was saved.
 
 ```mermaid
