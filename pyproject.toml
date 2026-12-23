@@ -27,3 +27,4 @@ packages = ["memoria_langgraph"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["."]
