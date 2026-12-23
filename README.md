@@ -1,10 +1,10 @@
-# memoria-langgraph
+# memoria-langgraph-bridge
 
-[![Tests](https://github.com/Guzman0/memoria-langgraph/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/Guzman0/memoria-langgraph/actions/workflows/tests.yml)
+[![Tests](https://github.com/Guzman0/memoria-langgraph-bridge/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/Guzman0/memoria-langgraph-bridge/actions/workflows/tests.yml)
 
 **I saved a memory in Claude Code. Three hours later, a separate LangGraph app found that exact memory, without the conversation being transferred or any text being copied across.**
 
-Both tools were connected to the same [Memoria](https://www.memoriaagent.site/docs) account. This package is the [LangGraph](https://docs.langchain.com/oss/python/langgraph/overview) side of that connection.
+Both tools were connected to the same [Memoria](https://www.memoriaagent.site/docs) account. This package is the [LangGraph](https://docs.langchain.com/oss/python/langgraph/overview) side of that connection. It bridges memories between AI tools, not tokens between chains.
 
 ```mermaid
 flowchart LR
@@ -84,18 +84,18 @@ You need Python 3.11 or newer, Git, and a [Memoria API key](https://www.memoriaa
 To use the nodes in your own project:
 
 ```text
-python -m pip install git+https://github.com/Guzman0/memoria-langgraph
+python -m pip install git+https://github.com/Guzman0/memoria-langgraph-bridge
 ```
 
-To run the demo and the tests, clone the repository instead, as shown below.
+In your code, import it as `memoria_langgraph`. To run the demo and the tests, clone the repository instead, as shown below.
 
 Tested with LangGraph 1.3.6, mcp 2.4.1 and httpx2 2.18.1. Newer versions are allowed up to the next major version, but have not been tested.
 
 ### Windows (PowerShell)
 
 ```powershell
-git clone https://github.com/Guzman0/memoria-langgraph
-cd memoria-langgraph
+git clone https://github.com/Guzman0/memoria-langgraph-bridge
+cd memoria-langgraph-bridge
 python -m venv .venv
 .venv\Scripts\Activate.ps1
 python -m pip install -e ".[test]"
@@ -106,8 +106,8 @@ If PowerShell blocks `Activate.ps1`, skip that line and type `.venv\Scripts\pyth
 ### Mac and Linux
 
 ```bash
-git clone https://github.com/Guzman0/memoria-langgraph
-cd memoria-langgraph
+git clone https://github.com/Guzman0/memoria-langgraph-bridge
+cd memoria-langgraph-bridge
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -e ".[test]"
