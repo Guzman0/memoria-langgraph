@@ -264,7 +264,21 @@ Every check passed.
 
 See the [transaction on Robinhood Chain](https://robinhoodchain.blockscout.com/tx/0xdcf6e5077440642b7cd8c489c5b429170e58c550d404c4d8a44faa8c0ddea607).
 
-The receipt for `mem-348678004fb275087433696d13783940`, the memory saved above, is waiting for the 19:00 batch (18:00 UTC). It will be added here once it is anchored and checked.
+**Receipt check** for the memory saved above, 2026-12-23 18:03:40, using [receipt.json](receipt.json)
+
+```text
+> python demo.py receipt mem-348678004fb275087433696d13783940
+Wrote receipt.json
+> memoria-agent receipt verify receipt.json
+ok    content   sha256 36e0ee153b5ba3dcb5252575a6f9f67b1aa2347744df13451c7bfde3598ea5ad, memory mem-348678004fb275087433696d13783940
+ok    memoria   signed for guzman/main with public key eq1Bk_mqka3uonYO-lGgV1cjlTf4K0L9zLWNvmpID1g
+ok    leaf      leaf 0x265fa45d14a3347d5288136aa9fcb51d8c388fad22f1da13f30fbf236faca65f (sequence 140)
+ok    proof     leads to root 0x576d455326a1d3499e033a02d78e6adff6d883839a08e87079c2a3876a3c0ec7 of batch 13
+ok    chain (Robinhood Chain)  transaction 0xfda09a951227bd09a6fc355250143135daebe4f668bf60b4a8b6f4c615e8b1ca posted batch 13 with this root to 0x5448de534d32f4db91cbada42b6971290e9298aa
+Every check passed.
+```
+
+See the [transaction on Robinhood Chain](https://robinhoodchain.blockscout.com/tx/0xfda09a951227bd09a6fc355250143135daebe4f668bf60b4a8b6f4c615e8b1ca).
 
 ## License
 
