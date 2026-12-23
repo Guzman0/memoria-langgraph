@@ -47,6 +47,35 @@ python demo.py shared --question "When does Acme renew?" --topic "customers/acme
 
 Use the same API key in both tools. Memories are private to the key that saved them, unless they are shared with another agent on the account.
 
+## What the memory changes
+
+The same LangGraph agent was asked twice to announce a token link. The only difference: the second time, it had a `recall` node.
+
+| | Rule it found | What it did |
+| --- | --- | --- |
+| Without Memoria | None | Wrote the post, so the link would go out |
+| With Memoria | The one saved from Claude Code | Held the link until the contract source is verified |
+
+This is the exact output of a real run on 2026-12-23, with Claude Code as the language model:
+
+```text
+> python agent.py
+Request: Announce that the DEMO token page is live: https://example.com/demo-token
+
+Without Memoria
+  Reply:   POST: The DEMO token page is now live! 🚀 Take a look here: https://example.com/demo-token
+  Outcome: the link would go out
+
+With Memoria
+  Found:   mem-c2074deb7ffa62f49c94024311a27724 (verified)
+  Reply:   HOLD: The DEMO token's contract source must be verified before this link is shared. Someone needs to confirm that the contract address on https://example.com/demo-token matches the one published by the official DEMO project, and that its source code is verified on the block explorer. Once that's confirmed, the post can go out.
+  Outcome: the link is held back
+```
+
+The rule is not in [agent.py](agent.py). For both replies, Claude Code runs without tools, MCP servers or custom instructions, so it cannot look the rule up itself. The token is made up and nothing is posted. This is one run, and a language model can word its reply differently each time.
+
+To run it yourself, install [Claude Code](https://code.claude.com/docs) and sign in, and save a rule of your own in Memoria first. Then use `--question` and `--topic` to find it.
+
 ## What you get
 
 Two nodes you can put in any graph:
@@ -141,6 +170,7 @@ python demo.py save                  # 1 action
 python demo.py recall                # 1 action
 python demo.py receipt <memory_id>   # free
 python demo.py shared                # 1 action
+python agent.py                      # 1 action, and 2 replies from Claude Code
 ```
 
 `save` and `recall` are separate processes, and each runs a real LangGraph graph. `recall` can only know the note because Memoria kept it. `receipt` takes the ID that `save` printed and writes Memoria's exact JSON to `receipt.json`. `shared` needs a memory of your own, as shown above.
